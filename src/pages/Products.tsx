@@ -87,33 +87,35 @@ export function Products() {
           ) : hasProducts ? (
             <>
               <ScrollReveal variant="slide-up" delay={100}>
-                <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[2px]">
                   {displayProducts.map((product: any) => (
                     <article
                       key={product.id}
                       className="card-interactive overflow-hidden group hover-lift hover-glow"
                     >
                       <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                        {product.image_url ? (
-                          <img
-                            src={product.image_url}
-                            alt={product.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 hover-scale"
-                          />
-                        ) : (
-                          <div
-                            className="absolute inset-0 bg-gradient-to-br from-carkson-orange/20 to-carkson-mint/20 flex items-center justify-center"
-                            aria-hidden="true"
-                          >
-                            <div className="text-center p-4">
-                              <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                                <Box className="w-8 h-8 text-white" />
+                        <Link to={`/products/${product.slug}`} className="block" aria-label={`View ${product.name} product details`}>
+                          {product.image_url ? (
+                            <img
+                              src={product.image_url}
+                              alt={product.name}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 hover-scale"
+                            />
+                          ) : (
+                            <div
+                              className="absolute inset-0 bg-gradient-to-br from-carkson-orange/20 to-carkson-mint/20 flex items-center justify-center"
+                              aria-hidden="true"
+                            >
+                              <div className="text-center p-4">
+                                <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                                  <Box className="w-8 h-8 text-white" />
+                                </div>
+                                <p className="text-white font-medium">Product Image</p>
+                                <p className="text-white/60 text-sm mt-1">{product.name}</p>
                               </div>
-                              <p className="text-white font-medium">Product Image</p>
-                              <p className="text-white/60 text-sm mt-1">{product.name}</p>
                             </div>
-                          </div>
-                        )}
+                          )}
+                        </Link>
                         {product.is_featured && (
                           <span className="absolute top-4 left-4 badge-primary hover-scale tap-scale">Featured</span>
                         )}

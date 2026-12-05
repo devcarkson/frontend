@@ -295,7 +295,7 @@ export function Home() {
             </div>
           </ScrollReveal>
 
-          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[2px]">
             {projects.map((project: any) => (
               <article
                 key={project.id}
@@ -370,7 +370,7 @@ export function Home() {
             </div>
           </ScrollReveal>
 
-          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[2px]">
             {whyChooseUs.map((item) => (
               <article
                 key={item.title}

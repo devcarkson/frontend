@@ -112,6 +112,7 @@ export const endpoints = {
   blog: {
     articles: (params?: object) => api.get('/blog/articles/', { params }),
     article: (slug: string) => api.get(`/blog/articles/${slug}/`),
+    relatedArticles: (slug: string) => api.get(`/blog/articles/${slug}/related/`),
     featuredArticles: () => api.get('/blog/articles/featured/'),
     latestArticles: () => api.get('/blog/articles/latest/'),
     categories: () => api.get('/blog/categories/'),

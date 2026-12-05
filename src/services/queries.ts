@@ -42,6 +42,7 @@ export const queryKeys = {
   blog: {
     articles: (params?: object) => ['blog', 'articles', params] as const,
     article: (slug: string) => ['blog', 'article', slug] as const,
+    relatedArticles: (slug: string) => ['blog', 'article', slug, 'related'] as const,
     featuredArticles: ['blog', 'articles', 'featured'] as const,
     latestArticles: ['blog', 'articles', 'latest'] as const,
     categories: ['blog', 'categories'] as const,
@@ -272,6 +273,14 @@ export const useLatestArticles = () =>
     queryKey: queryKeys.blog.latestArticles,
     queryFn: () => endpoints.blog.latestArticles(),
     ...defaultQueryOptions,
+  });
+
+export const useRelatedArticles = (slug: string) =>
+  useQuery({
+    queryKey: queryKeys.blog.relatedArticles(slug),
+    queryFn: () => endpoints.blog.relatedArticles(slug),
+    ...defaultQueryOptions,
+    enabled: !!slug,
   });
 
 export const useBlogCategories = () =>

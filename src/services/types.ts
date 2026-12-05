@@ -160,6 +160,7 @@ export interface ProjectImage {
 }
 
 export interface ProjectListItem extends BaseModel {
+  name: string;
   title: string;
   slug: string;
   category: ProjectCategory;
@@ -182,6 +183,7 @@ export interface ProjectListItem extends BaseModel {
 export interface ProjectDetail extends ProjectListItem {
   description: string;
   featured_image_url: string | null;
+  contribution: string;
   challenge: string;
   solution: string;
   results: string;
@@ -190,6 +192,12 @@ export interface ProjectDetail extends ProjectListItem {
   meta_description: string;
   og_image: string | null;
   og_image_url: string | null;
+  client: string;
+  project_url: string;
+  github_url: string;
+  start_date: string | null;
+  end_date: string | null;
+  title: string;
 }
 
 export interface Industry extends BaseModel {
@@ -271,7 +279,7 @@ export interface ProductListItem extends BaseModel {
 
 export interface ProductDetail extends ProductListItem {
   description: string;
-  featured_image_url: string | null;
+  image_url: string | null;
   images: ProductImage[];
   website_url: string;
   documentation_url: string;

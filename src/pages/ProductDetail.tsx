@@ -114,9 +114,9 @@ export function ProductDetail() {
             <div className="lg:col-span-2 space-y-12 animate-slide-up">
               {/* Product Image */}
               <div className="relative aspect-[16/9] rounded-card-lg bg-slate-100 overflow-hidden">
-                {product.featured_image_url && product.featured_image_url !== '' ? (
+                {product.image_url ? (
                   <img
-                    src={product.featured_image_url}
+                    src={product.image_url}
                     alt={product.name}
                     className="w-full h-full object-cover"
                   />

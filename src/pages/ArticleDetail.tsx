@@ -1,7 +1,10 @@
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Calendar, Clock, ArrowRight, User, MessageSquare, ChevronRight } from 'lucide-react'
-import { useArticle } from '../services/queries'
-import type { ArticleDetail } from '../services/types'
+import { useArticle, useRelatedArticles } from '../services/queries'
+import type { ArticleDetail, ArticleListItem } from '../services/types'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { RelatedArticlesCarouselWithData } from '@/components/common/RelatedArticlesCarousel'
 
 
 interface TocItem {
@@ -15,6 +18,9 @@ export function ArticleDetail() {
 
   const { data: articleData, isLoading, isError } = useArticle(slug || '')
   const article = articleData?.data as ArticleDetail | undefined
+
+  const { data: relatedData } = useRelatedArticles(slug || '')
+  const relatedArticles = (relatedData?.data?.results || []) as ArticleListItem[]
 
   if (isLoading) {
     return (
@@ -344,7 +350,71 @@ export function ArticleDetail() {
               )}
 
               {/* Content */}
-              <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: article.content }} />
+              <div className="prose prose-slate max-w-none">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    h1: ({ children }) => <h1 className="text-3xl font-heading font-bold text-carkson-navy mt-10 mb-4 first:mt-0">{children}</h1>,
+                    h2: ({ children }) => <h2 className="text-2xl font-heading font-bold text-carkson-navy mt-10 mb-4 pb-2 border-b border-slate-100">{children}</h2>,
+                    h3: ({ children }) => <h3 className="text-xl font-heading font-semibold text-carkson-navy mt-8 mb-3">{children}</h3>,
+                    h4: ({ children }) => <h4 className="text-lg font-heading font-semibold text-carkson-navy mt-6 mb-2">{children}</h4>,
+                    p: ({ children }) => <p className="text-body-text leading-relaxed my-4">{children}</p>,
+                    ul: ({ children }) => <ul className="list-disc list-inside space-y-2 my-4 pl-4">{children}</ul>,
+                    ol: ({ children }) => <ol className="list-decimal list-inside space-y-2 my-4 pl-4">{children}</ol>,
+                    li: ({ children }) => <li className="text-body-text leading-relaxed">{children}</li>,
+                    blockquote: ({ children }) => (
+                      <blockquote className="border-l-4 border-carkson-orange pl-6 py-2 my-6 bg-soft-gray rounded-r-lg italic text-body-text/90">
+                        {children}
+                      </blockquote>
+                    ),
+                    code: ({ children, ...props }) => (
+                      <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sm font-mono text-carkson-orange" {...props}>
+                        {children}
+                      </code>
+                    ),
+                    pre: ({ children, ...props }) => (
+                      <pre className="bg-slate-900 text-slate-100 p-5 rounded-lg overflow-x-auto my-6" {...props}>
+                        {children}
+                      </pre>
+                    ),
+                    a: ({ children, href, ...props }) => (
+                      <a href={href} className="text-carkson-orange hover:text-carkson-orange-hover underline underline-offset-2 hover:no-underline transition-colors" target="_blank" rel="noopener noreferrer" {...props}>
+                        {children}
+                      </a>
+                    ),
+                    strong: ({ children }) => <strong className="font-semibold text-carkson-navy">{children}</strong>,
+                    em: ({ children }) => <em className="italic text-body-text">{children}</em>,
+                    hr: () => <hr className="border-slate-200 my-10" />,
+                    table: ({ children }) => (
+                      <div className="overflow-x-auto my-6">
+                        <table className="min-w-full divide-y divide-slate-200">{children}</table>
+                      </div>
+                    ),
+                    thead: ({ children }) => (
+                      <thead className="bg-soft-gray">{children}</thead>
+                    ),
+                    tbody: ({ children }) => <tbody className="divide-y divide-slate-100">{children}</tbody>,
+                    tr: ({ children }) => <tr className="hover:bg-slate-50">{children}</tr>,
+                    th: ({ children }) => (
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-carkson-navy uppercase tracking-wider">{children}</th>
+                    ),
+                    td: ({ children }) => (
+                      <td className="px-4 py-3 text-sm text-body-text">{children}</td>
+                    ),
+                    img: ({ src, alt, ...props }) => (
+                      <img
+                        src={src}
+                        alt={alt}
+                        className="rounded-lg my-6 max-w-full h-auto shadow-sm"
+                        loading="lazy"
+                        {...props}
+                      />
+                    ),
+                  }}
+                >
+                  {article.content}
+                </ReactMarkdown>
+              </div>
 
               {/* Author Bio */}
               <div className="mt-12 pt-8 border-t border-slate-100">
@@ -369,7 +439,28 @@ export function ArticleDetail() {
         </div>
       </section>
 
-      {/* Related Articles / CTA */}
+      {/* Related Articles Carousel */}
+      {relatedArticles.length > 0 && (
+        <section className="section bg-white" aria-labelledby="related-articles-heading">
+          <div className="container-custom">
+            <div className="flex items-center justify-between mb-10">
+              <h2 id="related-articles-heading" className="section-heading text-carkson-navy">
+                Related Articles
+              </h2>
+              <Link
+                to="/insights"
+                className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover flex items-center gap-1 link-underline hidden sm:inline-flex"
+              >
+                View All
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </Link>
+            </div>
+            <RelatedArticlesCarouselWithData articles={relatedArticles} />
+          </div>
+        </section>
+      )}
+
+      {/* Newsletter CTA */}
       <section className="section bg-soft-gray">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto animate-fade-in">
@@ -394,54 +485,6 @@ export function ArticleDetail() {
               </button>
             </form>
             <p className="text-xs text-slate-500 mt-4">By subscribing, you agree to our <a href="/privacy-policy" className="underline hover:text-carkson-orange">Privacy Policy</a>.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Related Articles Placeholder */}
-      <section className="section bg-white">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-12 animate-fade-in">
-            <h2 className="section-heading text-carkson-navy mb-4">Related Articles</h2>
-            <p className="section-subheading text-body-text">
-              Explore more insights from our team.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* These would be populated from useRelatedArticles or useLatestArticles hook */}
-            <article className="card p-6 group">
-              <div className="aspect-video bg-slate-100 rounded-card mb-4 flex items-center justify-center">
-                <svg className="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-              </div>
-              <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2 group-hover:text-carkson-orange transition-colors">Coming Soon</h3>
-              <p className="text-body-text/80 text-sm mb-4">Related articles will appear here once published.</p>
-              <Link to="/insights" className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover flex items-center gap-1 link-underline">
-                Browse All Insights
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="card p-6 group">
-              <div className="aspect-video bg-slate-100 rounded-card mb-4 flex items-center justify-center">
-                <svg className="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-              </div>
-              <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2 group-hover:text-carkson-orange transition-colors">Coming Soon</h3>
-              <p className="text-body-text/80 text-sm mb-4">Related articles will appear here once published.</p>
-              <Link to="/insights" className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover flex items-center gap-1 link-underline">
-                Browse All Insights
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="card p-6 group">
-              <div className="aspect-video bg-slate-100 rounded-card mb-4 flex items-center justify-center">
-                <svg className="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-              </div>
-              <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2 group-hover:text-carkson-orange transition-colors">Coming Soon</h3>
-              <p className="text-body-text/80 text-sm mb-4">Related articles will appear here once published.</p>
-              <Link to="/insights" className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover flex items-center gap-1 link-underline">
-                Browse All Insights
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-            </article>
           </div>
         </div>
       </section>

@@ -99,7 +99,7 @@ export function ProjectDetail() {
               {project.title}
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-              {project.short_description}
+              {project.name} · {project.contribution || project.short_description}
             </p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function ProjectDetail() {
             <div className="lg:col-span-2 space-y-12 animate-slide-up">
               {/* Project Image */}
               <div className="relative aspect-[16/9] rounded-card-lg bg-slate-100 overflow-hidden">
-                {project.featured_image_url && project.featured_image_url !== '' ? (
+                {project.featured_image_url ? (
                   <img
                     src={project.featured_image_url}
                     alt={project.title}
@@ -144,9 +144,11 @@ export function ProjectDetail() {
               <div>
                 <h2 className="text-2xl sm:text-3xl font-heading font-bold text-carkson-navy mb-6">Our Contribution</h2>
                 <div className="prose prose-slate max-w-none text-body-text leading-relaxed">
-                  <p>{project.challenge}</p>
-                  <p>{project.solution}</p>
-                  <p>{project.results}</p>
+                  {project.contribution ? (
+                    <p>{project.contribution}</p>
+                  ) : (
+                    <p className="text-slate-400">No contribution details available.</p>
+                  )}
                 </div>
               </div>
 

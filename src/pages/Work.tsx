@@ -121,33 +121,35 @@ export function Work() {
           ) : (
             <>
               <ScrollReveal variant="slide-up" delay={100}>
-                <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
+                <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-[2px]">
                   {displayProjects.map((project: any) => (
                     <article
                       key={project.id}
                       className="card-interactive overflow-hidden group hover-lift hover-glow"
                     >
                       <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                        {project.image_url ? (
-                          <img
-                            src={project.image_url}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 hover-scale"
-                          />
-                        ) : (
-                          <div
-                            className="absolute inset-0 bg-gradient-to-br from-carkson-orange/20 to-carkson-mint/20 flex items-center justify-center"
-                            aria-hidden="true"
-                          >
-                            <div className="text-center p-4">
-                              <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                                <Code className="w-8 h-8 text-white" />
+                        <Link to={`/work/${project.slug}`} className="block" aria-label={`View ${project.title} project details`}>
+                          {project.image_url ? (
+                            <img
+                              src={project.image_url}
+                              alt={project.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 hover-scale"
+                            />
+                          ) : (
+                            <div
+                              className="absolute inset-0 bg-gradient-to-br from-carkson-orange/20 to-carkson-mint/20 flex items-center justify-center"
+                              aria-hidden="true"
+                            >
+                              <div className="text-center p-4">
+                                <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                                  <Code className="w-8 h-8 text-white" />
+                                </div>
+                                <p className="text-white font-medium">Project Image</p>
+                                <p className="text-white/60 text-sm mt-1">{project.title}</p>
                               </div>
-                              <p className="text-white font-medium">Project Image</p>
-                              <p className="text-white/60 text-sm mt-1">{project.title}</p>
                             </div>
-                          </div>
-                        )}
+                          )}
+                        </Link>
                         {project.is_featured && (
                           <span className="absolute top-4 left-4 badge-primary hover-scale tap-scale">Featured</span>
                         )}
