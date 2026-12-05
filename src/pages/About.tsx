@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Target, Eye, Heart, Award, TrendingUp, Users, Lightbulb, Shield, Code, Quote } from 'lucide-react'
+import { ArrowRight, Target, Eye, Heart, Award, TrendingUp, Users, Lightbulb, Shield, Code } from 'lucide-react'
 import { useCompanyInfo, useValues, useTeam, useFeaturedTestimonials } from '../services/queries'
 import { ScrollReveal, StaggeredReveal, TextReveal, Floating } from '@/components/ui/ScrollReveal'
+import { TestimonialCarousel } from '@/components/common/TestimonialCarousel'
 
 const approach = [
   {
@@ -294,49 +295,7 @@ export function About() {
               </div>
             </ScrollReveal>
 
-            <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {testimonials.map((testimonial: any) => (
-                <article
-                  key={testimonial.id}
-                  className="card p-6 lg:p-8 group hover-lift"
-                >
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <svg
-                        key={i}
-                        className={`w-5 h-5 ${i < testimonial.rating ? 'text-amber-400' : 'text-slate-300'}`}
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <Quote className="w-8 h-8 text-carkson-orange/30 mb-4" aria-hidden="true" />
-                  <p className="text-body-text/80 mb-6 leading-relaxed">&ldquo;{testimonial.content}&rdquo;</p>
-                  <div className="flex items-center gap-4">
-                    {testimonial.image_url ? (
-                      <img
-                        src={testimonial.image_url}
-                        alt={testimonial.name}
-                        className="w-10 h-10 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-full bg-carkson-orange/10 flex items-center justify-center">
-                        <span className="text-sm font-bold text-carkson-orange">
-                          {testimonial.name?.charAt(0) || 'C'}
-                        </span>
-                      </div>
-                    )}
-                    <div>
-                      <p className="font-medium text-carkson-navy">{testimonial.name}</p>
-                      <p className="text-sm text-body-text/60">{testimonial.role}{testimonial.company && `, ${testimonial.company}`}</p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </StaggeredReveal>
+            <TestimonialCarousel testimonials={testimonials} className="max-w-6xl mx-auto" />
           </div>
         </section>
       )}

@@ -67,12 +67,14 @@ export interface Value extends BaseModel {
 }
 
 export interface Testimonial extends BaseModel {
-  name: string;
-  role: string;
-  company: string;
+  client_name: string;
+  client_title: string;
+  client_company: string;
   content: string;
-  image: string | null;
-  image_url: string | null;
+  photo: string | null;
+  photo_url: string | null;
+  company_logo: string | null;
+  company_logo_url: string | null;
   rating: number;
   is_featured: boolean;
   is_active: boolean;
@@ -81,14 +83,23 @@ export interface Testimonial extends BaseModel {
 
 // Services types
 export interface ServiceCapability {
+  id: string | number;
   name: string;
   description: string;
+  order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface ServiceFeature {
-  title: string;
+  id: string | number;
+  name: string;
   description: string;
-  icon: string;
+  order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface ServiceFeatureList {
@@ -115,12 +126,9 @@ export interface ServiceListItem extends BaseModel {
 }
 
 export interface ServiceDetail extends ServiceListItem {
-  description: string;
   full_description: string;
-  features: string;
-  features_list: ServiceFeatureList[];
-  capabilities: string;
-  capabilities_list: ServiceCapability[];
+  capabilities: ServiceCapability[];
+  features: ServiceFeature[];
   process_steps: ProcessStep[];
   faqs: Array<{ question: string; answer: string }>;
   meta_title: string;

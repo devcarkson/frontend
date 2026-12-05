@@ -154,12 +154,6 @@ export function ProductDetail() {
                       <span className="text-body-text">{feature}</span>
                     </li>
                   ))}
-                  {(!product.features_list || product.features_list.length === 0) && product.features?.split('\n').filter(Boolean).map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3 p-4 rounded-card bg-soft-gray">
-                      <Check className="w-5 h-5 text-carkson-mint flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="text-body-text">{feature.trim()}</span>
-                    </li>
-                  ))}
                 </ul>
               </div>
 

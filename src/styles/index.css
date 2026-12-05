@@ -375,4 +375,18 @@
     .animate-float-slow,
     .animate-float-fast,
     .animate-float-particle,
-  
+    .animate-pulse-slow,
+    .animate-gradient-text {
+      animation: none !important;
+    }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

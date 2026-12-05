@@ -133,16 +133,10 @@ export function ServiceDetail() {
             <div className="animate-slide-up delay-100">
               <h2 className="text-2xl sm:text-3xl font-heading font-bold text-carkson-navy mb-6">Key Capabilities</h2>
               <ul className="space-y-3" role="list">
-                {service.capabilities_list?.map((capability, index) => (
-                  <li key={index} className="flex items-start gap-3 p-4 rounded-card bg-soft-gray">
+                {service.capabilities?.map((capability, index) => (
+                  <li key={capability.id || index} className="flex items-start gap-3 p-4 rounded-card bg-soft-gray">
                     <Check className="w-5 h-5 text-carkson-orange flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="text-body-text">{capability.name}: {capability.description}</span>
-                  </li>
-                ))}
-                {(!service.capabilities_list || service.capabilities_list.length === 0) && service.capabilities?.split('\n').filter(Boolean).map((capability, index) => (
-                  <li key={index} className="flex items-start gap-3 p-4 rounded-card bg-soft-gray">
-                    <Check className="w-5 h-5 text-carkson-orange flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="text-body-text">{capability.trim()}</span>
                   </li>
                 ))}
               </ul>
@@ -153,17 +147,11 @@ export function ServiceDetail() {
           <div className="mt-16 animate-fade-in">
             <h2 className="text-2xl sm:text-3xl font-heading font-bold text-carkson-navy mb-6 text-center">Why Choose CarksonTech for {service.name}?</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.features_list?.map((feature, index) => (
-                <article key={index} className="card p-6 text-center group">
+              {service.features?.map((feature, index) => (
+                <article key={feature.id || index} className="card p-6 text-center group">
                   <Check className="w-10 h-10 mx-auto mb-4 text-carkson-mint group-hover:scale-110 transition-transform" aria-hidden="true" />
-                  <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2">{feature.title}</h3>
+                  <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2">{feature.name}</h3>
                   <p className="text-body-text/80 text-sm">{feature.description}</p>
-                </article>
-              ))}
-              {(!service.features_list || service.features_list.length === 0) && service.features?.split('\n').filter(Boolean).map((feature, index) => (
-                <article key={index} className="card p-6 text-center group">
-                  <Check className="w-10 h-10 mx-auto mb-4 text-carkson-mint group-hover:scale-110 transition-transform" aria-hidden="true" />
-                  <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2">{feature.trim()}</h3>
                 </article>
               ))}
             </div>

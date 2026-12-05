@@ -202,6 +202,25 @@ export function Home() {
               const isTopRow = ['Custom Web Applications', 'E-commerce Platforms', 'iOS & Android Apps'].includes(service.name)
               const isBottomRow = ['AI-Powered Features', 'Cloud Infrastructure'].includes(service.name)
               
+              // Alternate icon badge colors: Orange, Mint, Orange, Mint, Orange
+              const iconColors = [
+                'bg-carkson-orange/10 group-hover:bg-carkson-orange',
+                'bg-carkson-mint/10 group-hover:bg-carkson-mint',
+                'bg-carkson-orange/10 group-hover:bg-carkson-orange',
+                'bg-carkson-mint/10 group-hover:bg-carkson-mint',
+                'bg-carkson-orange/10 group-hover:bg-carkson-orange',
+              ]
+              const iconTextColors = [
+                'text-carkson-orange group-hover:text-white',
+                'text-carkson-mint group-hover:text-white',
+                'text-carkson-orange group-hover:text-white',
+                'text-carkson-mint group-hover:text-white',
+                'text-carkson-orange group-hover:text-white',
+              ]
+              const serviceIndex = services.findIndex((s: any) => s.id === service.id)
+              const badgeColor = iconColors[serviceIndex % iconColors.length]
+              const badgeTextColor = iconTextColors[serviceIndex % iconTextColors.length]
+              
               return (
                 <article
                   key={service.id}
@@ -216,8 +235,8 @@ export function Home() {
                     ${isBottomRow && service.name === 'Cloud Infrastructure' ? 'lg:col-start-4' : ''}
                   `}
                 >
-                  <div className="w-14 h-14 rounded-xl bg-carkson-orange/10 flex items-center justify-center mb-6 group-hover:bg-carkson-orange group-hover:text-white transition-all duration-300 hover-scale">
-                    <IconComponent className="w-7 h-7 text-carkson-orange group-hover:text-white transition-colors" aria-hidden="true" />
+                  <div className={`w-14 h-14 rounded-xl ${badgeColor} flex items-center justify-center mb-6 transition-all duration-300 hover-scale`}>
+                    <IconComponent className={`w-7 h-7 ${badgeTextColor} transition-colors`} aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-heading font-semibold text-carkson-navy mb-3">{service.name}</h3>
                   <p className="text-body-text/80 mb-6 leading-relaxed">{service.short_description}</p>
@@ -276,11 +295,11 @@ export function Home() {
             </div>
           </ScrollReveal>
 
-          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggeredReveal staggerDelay={120} delay={200} variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project: any) => (
               <article
                 key={project.id}
-                className="card-interactive overflow-hidden group hover-lift"
+                className="card-interactive overflow-hidden group hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300"
               >
                 <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
                   {project.image_url ? (
@@ -291,29 +310,29 @@ export function Home() {
                     />
                   ) : (
                     <div
-                      className="absolute inset-0 bg-gradient-to-br from-carkson-orange/20 to-carkson-mint/20 flex items-center justify-center"
+                      className="absolute inset-0 bg-gradient-to-br from-carkson-navy/90 via-carkson-navy/80 to-carkson-mint/40 flex items-center justify-center"
                       aria-hidden="true"
                     >
                       <div className="text-center p-4">
-                        <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center animate-pulse-slow">
-                          <CheckCircle className="w-8 h-8 text-white" />
+                        <div className="w-16 h-16 mx-auto mb-3 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
+                          <CheckCircle className="w-8 h-8 text-carkson-mint" />
                         </div>
-                        <p className="text-white font-medium">Project Image</p>
-                        <p className="text-white/60 text-sm mt-1">{project.title}</p>
+                        <p className="text-white font-medium">{project.title}</p>
                       </div>
                     </div>
                   )}
                 </div>
                 <div className="p-6">
                   <span className="badge-secondary mb-3 hover-scale tap-scale">{project.category?.name || 'Project'}</span>
-                  <h3 className="text-lg font-heading font-semibold text-carkson-navy mb-2">{project.title}</h3>
-                  <p className="text-body-text/80 text-sm mb-4 line-clamp-2">{project.short_description}</p>
+                  <h3 className="text-lg font-bold text-carkson-navy mb-3">{project.title}</h3>
+                  <p className="text-body-text/80 text-sm mb-4 leading-relaxed">{project.short_description}</p>
                   <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                     <Link
                       to={`/work/${project.slug}`}
-                      className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover transition-colors link-underline hover-lift tap-scale"
+                      className="text-sm font-medium text-carkson-orange hover:text-carkson-orange-hover transition-colors link-underline inline-flex items-center gap-1.5 group"
                     >
                       View Project
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </Link>
                     {project.project_url && (
                       <a
@@ -470,4 +489,45 @@ export function Home() {
                 </h2>
               </TextReveal>
               <TextReveal mode="lines" staggerDelay={100} delay={200} className="mb-10">
-                <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxe
+                <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                  Whether you need a website, a business application, an online store or a custom technology solution, let&apos;s discuss what you want to achieve.
+                </p>
+              </TextReveal>
+              <ScrollReveal variant="fade" delay={500}>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link to="/contact" className="btn-primary text-lg px-8 py-4 hover-lift hover-glow tap-scale">
+                    Start a Project
+                    <ArrowRight className="w-5 h-5 hover-rotate transition-transform" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '')}?text=Hello%20CarksonTech,%20I%20would%20like%20to%20discuss%20a%20technology%20project.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 text-lg px-8 py-4 rounded-card font-semibold text-white hover-lift hover-glow tap-scale transition-all duration-300"
+                    style={{
+                      backgroundColor: '#25D366',
+                      boxShadow: '0 4px 14px rgba(37, 211, 102, 0.4)'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = '#1EBE5A'
+                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 211, 102, 0.6)'
+                      e.currentTarget.style.transform = 'translateY(-2px)'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#25D366'
+                      e.currentTarget.style.boxShadow = '0 4px 14px rgba(37, 211, 102, 0.4)'
+                      e.currentTarget.style.transform = 'translateY(0)'
+                    }}
+                  >
+                    <FaWhatsapp className="w-5 h-5 hover-rotate transition-transform" aria-hidden="true" />
+                    Chat With Us on WhatsApp
+                  </a>
+                </div>
+              </ScrollReveal>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
+  )
+}

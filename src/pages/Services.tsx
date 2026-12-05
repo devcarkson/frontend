@@ -6,10 +6,17 @@ import { ScrollReveal, StaggeredReveal, TextReveal, Floating } from '@/component
 const serviceIcons: Record<string, typeof Code> = {
   'Software Engineering': Code,
   'Web Development': Globe,
+  'Custom Web Applications': Code,
   'Mobile Development': Smartphone,
+  'iOS & Android Apps': Smartphone,
   'AI Integration and Automation': Zap,
+  'AI-Powered Features': Zap,
   'E-commerce Solutions': ShoppingCart,
+  'E-commerce Platforms': ShoppingCart,
   'Cloud and Infrastructure': Cloud,
+  'Cloud Infrastructure': Cloud,
+  'Product Strategy & Design': Code,
+  'Product Design Sprint': Code,
 }
 
 const processSteps = [
@@ -20,7 +27,7 @@ const processSteps = [
 ]
 
 export function Services() {
-  const { data: servicesData, isLoading: servicesLoading } = useServices({ is_featured: false })
+  const { data: servicesData, isLoading: servicesLoading } = useServices({})
 
   const services = servicesData?.data?.results || []
   const isLoading = servicesLoading
