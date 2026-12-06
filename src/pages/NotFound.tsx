@@ -124,7 +124,7 @@ export function NotFound() {
                 <ArrowLeft className="w-5 h-5 -rotate-90" aria-hidden="true" />
               </Link>
               <a
-                href="https://wa.me/447000000000?text=Hi%20CarksonTech%2C%20I%20couldn%27t%20find%20what%20I%20was%20looking%20for%20on%20your%20website.%20Could%20you%20help%3F"
+                href="https://wa.me/2348138824521?text=Hi%20CarksonTech%2C%20I%20couldn%27t%20find%20what%20I%20was%20looking%20for%20on%20your%20website.%20Could%20you%20help%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary flex items-center gap-2"

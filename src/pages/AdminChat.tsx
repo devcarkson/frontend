@@ -4,6 +4,8 @@ import {
   MessageSquare, Send, Loader2, Bot, User, Headphones, AlertCircle, 
   X, Minimize, Maximize, Bell, Search, Paperclip
 } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { endpoints } from '../services/api';
 import type { ConversationListItem, ConversationDetail, ConversationStatus, MessageRole, ChatMessage, MessageAttachment } from '../services/types';
 
@@ -122,7 +124,15 @@ function MessageBubble({ message, isLast }: { message: ChatMessage; isLast: bool
           </div>
         )}
         <div className={`inline-block px-4 py-2.5 ${bubbleClass}`}>
-          <p className="whitespace-pre-wrap break-words">{message.content}</p>
+          {isVisitor ? (
+            <p className="whitespace-pre-wrap break-words">{message.content}</p>
+          ) : (
+            <div className="prose prose-sm max-w-none break-words text-carkson-body-text">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {message.content}
+              </ReactMarkdown>
+            </div>
+          )}
           {message.attachments && message.attachments.length > 0 && (
             <div className="mt-2 space-y-2">
               {message.attachments.map((attachment: MessageAttachment) => {

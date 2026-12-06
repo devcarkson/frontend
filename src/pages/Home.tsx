@@ -500,7 +500,7 @@ export function Home() {
                     <ArrowRight className="w-5 h-5 hover-rotate transition-transform" aria-hidden="true" />
                   </Link>
                   <a
-                    href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '')}?text=Hello%20CarksonTech,%20I%20would%20like%20to%20discuss%20a%20technology%20project.`}
+                    href={`https://wa.me/+2348138824521?text=Hello%20CarksonTech,%20I%20would%20like%20to%20discuss%20a%20technology%20project.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 text-lg px-8 py-4 rounded-card font-semibold text-white hover-lift hover-glow tap-scale transition-all duration-300"

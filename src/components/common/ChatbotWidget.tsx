@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
-import { MessageSquare, X, Send, Loader2, Bot, User, Headphones, AlertCircle, CheckCircle, Paperclip, Image, FileText } from 'lucide-react';
+import { MessageSquare, Send, Loader2, Bot, User, Headphones, AlertCircle, CheckCircle, Paperclip, Image, FileText, Minimize } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { endpoints } from '../../services/api';
 import type { ConversationDetail, ChatMessage, ConversationStatus, MessageRole, SendMessageResponse, HumanSupportResponse, ChatbotSettings, ChatbotState, MessageAttachment } from '../../services/types';
 import { ScrollReveal } from '../../components/ui/ScrollReveal';
@@ -139,7 +141,15 @@ function MessageBubble({ message, isLast }: { message: ChatMessage; isLast: bool
           </div>
         )}
         <div className={`inline-block px-4 py-2.5 ${bubbleClass}`}>
-          <p className="whitespace-pre-wrap break-words">{message.content}</p>
+          {isUser ? (
+            <p className="whitespace-pre-wrap break-words">{message.content}</p>
+          ) : (
+            <div className="prose prose-sm max-w-none break-words text-carkson-body-text">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {message.content}
+              </ReactMarkdown>
+            </div>
+          )}
           {message.attachments && message.attachments.length > 0 && (
             <div className="mt-2 space-y-2">
               {message.attachments.map((attachment: MessageAttachment) => (
@@ -273,11 +283,14 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
       await queryClient.cancelQueries({ queryKey: ['chatbot', 'conversation', conversationId] });
       const previousConversation = queryClient.getQueryData(['chatbot', 'conversation', conversationId]);
 
+      // Extract content from FormData or object
+      const content = data instanceof FormData ? data.get('content') : (data as any).content;
+
       // Optimistically update
       const userMessage: ChatMessage = {
         id: `temp_${Date.now()}`,
         role: 'user',
-        content: (data as any).content,
+        content: content || '',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       };
@@ -459,9 +472,25 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
         } else {
           createConversation();
         }
+      } else if (!newIsOpen) {
+        // Clear everything when closing
+        localStorage.removeItem(CONVERSATION_STORAGE_KEY);
       }
-      return { ...prev, isOpen: newIsOpen, isMinimized: false, unreadCount: 0 };
+      return { 
+        ...prev, 
+        isOpen: newIsOpen, 
+        isMinimized: false, 
+        unreadCount: 0,
+        conversation: newIsOpen ? prev.conversation : null,
+        isTyping: newIsOpen ? prev.isTyping : false,
+        error: newIsOpen ? prev.error : null,
+      };
     });
+    if (!state.isOpen) {
+      // Clear local state when closing
+      setInputValue('');
+      setSelectedFiles([]);
+    }
   };
 
   const createConversation = () => {
@@ -473,9 +502,20 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
     });
   };
 
-  // Minimize chat
+  // Minimize chat - clear everything
   const minimizeChat = () => {
-    setState(prev => ({ ...prev, isMinimized: true }));
+    setState(prev => ({ 
+      ...prev, 
+      isMinimized: true,
+      isOpen: false,
+      conversation: null,
+      inputValue: '',
+      selectedFiles: [],
+      isTyping: false,
+      error: null,
+      unreadCount: 0,
+    }));
+    localStorage.removeItem(CONVERSATION_STORAGE_KEY);
   };
 
   // Check for new messages when window gains focus
@@ -609,7 +649,7 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
                 aria-label="Minimize chat"
               >
-                <X className="w-5 h-5" />
+                <Minimize className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -674,9 +714,9 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
                 <span>{state.error}</span>
                 <button
                   onClick={() => setState(prev => ({ ...prev, error: null }))}
-                  className="ml-auto text-red-500 hover:text-red-700"
+                  className="ml-auto text-red-500 hover:text-red-700 text-xl leading-none"
                 >
-                  <X className="w-4 h-4" />
+                  ×
                 </button>
               </div>
             </div>
@@ -695,10 +735,10 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
                       <button
                         type="button"
                         onClick={() => setSelectedFiles(prev => prev.filter((_, i) => i !== index))}
-                        className="text-slate-400 hover:text-red-500"
+                        className="text-slate-400 hover:text-red-500 text-xl leading-none"
                         aria-label={`Remove ${file.name}`}
                       >
-                        <X className="w-4 h-4" />
+                        ×
                       </button>
                     </div>
                   ))}
@@ -804,7 +844,7 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
         aria-expanded={state.isOpen}
       >
         {state.isOpen ? (
-          <X className="w-7 h-7 text-white" aria-hidden="true" />
+          <span className="text-2xl leading-none" aria-hidden="true">×</span>
         ) : (
           <>
             <MessageSquare className="w-7 h-7 text-white" aria-hidden="true" />

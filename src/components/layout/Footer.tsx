@@ -28,12 +28,12 @@ export function Footer() {
     ],
   }
 
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || ''
+  const whatsappNumber = '+2348138824521'
 
   return (
     <footer className="bg-carkson-navy text-white" role="contentinfo">
       <div className="container-custom py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="inline-block" aria-label="CarksonTech Home">
@@ -119,16 +119,16 @@ export function Footer() {
           </nav>
 
           {/* Contact */}
-          <address className="not-italic" aria-label="Contact information">
+          <address className="not-italic col-span-2 lg:col-span-1" aria-label="Contact information">
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <ul className="space-y-3 text-slate-300 text-sm" role="list">
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 mt-0.5 flex-shrink-0 text-carkson-orange" aria-hidden="true" />
-                <span>hello@carksontech.com</span>
+                <span className="whitespace-nowrap">hello@carksontech.com</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 mt-0.5 flex-shrink-0 text-carkson-orange" aria-hidden="true" />
-                <span>+234 XXX XXXXXXX</span>
+                <span>+234 813 882 4521</span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0 text-carkson-orange" aria-hidden="true" />

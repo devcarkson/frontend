@@ -6,7 +6,7 @@ export function WhatsAppButton() {
   const [isVisible, setIsVisible] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || ''
+  const whatsappNumber = '+2348138824521'
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 3000)

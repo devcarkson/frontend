@@ -48,8 +48,8 @@ const contactInfo = [
   {
     icon: MessageSquare,
     title: 'WhatsApp',
-    details: ['+44 7700 900123', 'Quick response during business hours'],
-    action: 'https://wa.me/447700900123?text=Hi%20CarksonTech%2C%20I%27d%20like%20to%20discuss%20a%20project.',
+    details: ['+234 813 882 4521', 'Quick response during business hours'],
+    action: 'https://wa.me/2348138824521?text=Hi%20CarksonTech%2C%20I%27d%20like%20to%20discuss%20a%20project.',
     label: 'Chat on WhatsApp',
     isWhatsApp: true,
   },
@@ -109,7 +109,7 @@ export function Contact() {
   const whatsappMessage = encodeURIComponent(
     "Hi CarksonTech, I'd like to discuss a project. Please get back to me at your earliest convenience."
   )
-  const whatsappUrl = `https://wa.me/447700900123?text=${whatsappMessage}`
+  const whatsappUrl = `https://wa.me/2348138824521?text=${whatsappMessage}`
 
   return (
     <>

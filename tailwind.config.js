@@ -45,7 +45,31 @@ export default {
       transitionDuration: {
         'card': '300ms',
       },
+      typography: {
+        DEFAULT: {
+          css: {
+            maxWidth: 'none',
+            color: 'inherit',
+            p: { margin: '0.5em 0' },
+            strong: { fontWeight: '600', color: 'inherit' },
+            em: { fontStyle: 'italic', color: 'inherit' },
+            code: { 
+              backgroundColor: 'rgb(241 245 249)', 
+              padding: '0.2em 0.4em', 
+              borderRadius: '0.25rem',
+              fontWeight: '500',
+              fontSize: '0.875em',
+            },
+            'code::before': { content: '""' },
+            'code::after': { content: '""' },
+            ul: { listStyleType: 'disc', paddingLeft: '1.25em' },
+            ol: { listStyleType: 'decimal', paddingLeft: '1.25em' },
+            li: { margin: '0.25em 0' },
+            h3: { fontSize: '1em', fontWeight: '600', marginTop: '1em', marginBottom: '0.5em' },
+          },
+        },
+      },
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/typography')],
 }
