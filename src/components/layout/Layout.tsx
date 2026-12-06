@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Navigation } from '@/components/navigation/Navigation'
 import { Footer } from '@/components/layout/Footer'
-import { WhatsAppButton } from '@/components/common/WhatsAppButton'
+import { ChatbotWidget } from '@/components/common/ChatbotWidget'
 
 export function Layout() {
   return (
@@ -11,7 +11,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <ChatbotWidget />
     </div>
   )
 }

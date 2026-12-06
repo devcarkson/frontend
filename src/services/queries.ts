@@ -63,6 +63,11 @@ export const queryKeys = {
     me: ['auth', 'me'] as const,
   },
   health: ['health'] as const,
+  chatbot: {
+    settings: ['chatbot', 'settings'] as const,
+    conversations: (sessionId?: string) => ['chatbot', 'conversations', sessionId] as const,
+    conversation: (id: string) => ['chatbot', 'conversation', id] as const,
+  },
 };
 
 // Default query options
@@ -404,3 +409,84 @@ export const useHealthCheck = () =>
     ...defaultQueryOptions,
     retry: false,
   });
+
+// Chatbot hooks
+export const useChatbotSettings = () =>
+  useQuery({
+    queryKey: queryKeys.chatbot.settings,
+    queryFn: () => endpoints.chatbot.settings(),
+    ...defaultQueryOptions,
+  });
+
+export const useConversation = (sessionId: string) =>
+  useQuery({
+    queryKey: queryKeys.chatbot.conversations(sessionId),
+    queryFn: () => endpoints.chatbot.conversations.list({ session_id: sessionId }),
+    ...defaultQueryOptions,
+    enabled: !!sessionId,
+  });
+
+export const useConversationDetail = (id: string) =>
+  useQuery({
+    queryKey: queryKeys.chatbot.conversation(id),
+    queryFn: () => endpoints.chatbot.conversations.detail(id),
+    ...defaultQueryOptions,
+    enabled: !!id,
+  });
+
+export const useCreateConversation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: object) => endpoints.chatbot.conversations.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['chatbot', 'conversations'] });
+    },
+  });
+};
+
+export const useSendMessage = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ conversationId, data }: { conversationId: string; data: object }) =>
+      endpoints.chatbot.conversations.sendMessage(conversationId, data),
+    onSuccess: (_, { conversationId }) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.chatbot.conversation(conversationId) });
+    },
+  });
+};
+
+export const useRequestHumanSupport = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ conversationId, data }: { conversationId: string; data: object }) =>
+      endpoints.chatbot.conversations.requestHumanSupport(conversationId, data),
+    onSuccess: (_, { conversationId }) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.chatbot.conversation(conversationId) });
+    },
+  });
+};
+
+export const useCloseConversation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (conversationId: string) => endpoints.chatbot.conversations.close(conversationId),
+    onSuccess: (_, conversationId) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.chatbot.conversation(conversationId) });
+    },
+  });
+};
+
+export const useSwitchToAI = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (conversationId: string) => endpoints.chatbot.conversations.switchToAI(conversationId),
+    onSuccess: (_, conversationId) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.chatbot.conversation(conversationId) });
+    },
+  });
+};

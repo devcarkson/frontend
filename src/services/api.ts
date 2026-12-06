@@ -151,10 +151,56 @@ export const endpoints = {
       api.post('/auth/password/reset/', { email }),
     passwordResetConfirm: (uid: string, token: string, newPassword: string) =>
       api.post('/auth/password/reset/confirm/', { uid, token, new_password: newPassword }),
+    djangoSessionAuth: (sessionKey: string) =>
+      api.post('/auth/django-session-auth/', { session_key: sessionKey }),
   },
 
   // Health check
   health: () => api.get('/health/'),
+
+  // Chatbot
+  chatbot: {
+    settings: () => api.get('/chatbot/settings/'),
+    conversations: {
+      create: (data: object) => api.post('/chatbot/conversations/', data),
+      list: (params?: object) => api.get('/chatbot/conversations/', { params }),
+      detail: (id: string) => api.get(`/chatbot/conversations/${id}/`),
+      sendMessage: (id: string, data: FormData | object) => {
+        const isFormData = data instanceof FormData;
+        return api.post(`/chatbot/conversations/${id}/messages/`, data, {
+          headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : undefined,
+        });
+      },
+      requestHumanSupport: (id: string, data: object) => api.post(`/chatbot/conversations/${id}/human_support/`, data),
+      close: (id: string) => api.post(`/chatbot/conversations/${id}/close/`),
+      switchToAI: (id: string) => api.post(`/chatbot/conversations/${id}/switch_to_ai/`),
+    },
+    // Admin endpoints
+    admin: {
+      conversations: {
+        list: (params?: object) => api.get('/chatbot/admin/chatbot/conversations/', { params }),
+        pending: (params?: object) => api.get('/chatbot/admin/chatbot/conversations/pending/', { params }),
+        active: (params?: object) => api.get('/chatbot/admin/chatbot/conversations/active/', { params }),
+        detail: (id: string) => api.get(`/chatbot/admin/chatbot/conversations/${id}/`),
+        messages: (id: string) => api.get(`/chatbot/admin/chatbot/conversations/${id}/messages/`),
+        reply: (id: string, message: string, attachments?: File[]) => {
+          const formData = new FormData();
+          formData.append('message', message);
+          if (attachments) {
+            attachments.forEach(file => formData.append('attachments', file));
+          }
+          return api.post(`/chatbot/admin/chatbot/conversations/${id}/reply/`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          });
+        },
+        close: (id: string) => api.post(`/chatbot/admin/chatbot/conversations/${id}/close/`),
+      },
+      settings: {
+        detail: () => api.get('/chatbot/admin/chatbot/settings/'),
+        update: (data: object) => api.patch('/chatbot/admin/chatbot/settings/', data),
+      },
+    },
+  },
 };
 
 export default api;

@@ -16,6 +16,7 @@ import { Contact } from '@/pages/Contact'
 import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
 import { Terms } from '@/pages/Terms'
 import { NotFound } from '@/pages/NotFound'
+import { AdminChat } from '@/pages/AdminChat'
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
         <Route path="terms" element={<Terms />} />
+        <Route path="admin/chat" element={<AdminChat />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

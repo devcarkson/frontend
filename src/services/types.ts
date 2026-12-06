@@ -475,3 +475,100 @@ export interface WhatsAppLink {
   url: string;
   text: string;
 }
+
+// Chatbot types
+export type ConversationStatus = 'active' | 'waiting_human' | 'human_active' | 'closed' | 'archived';
+export type MessageRole = 'user' | 'assistant' | 'human_agent' | 'system';
+export type MessageType = 'text' | 'image' | 'file';
+
+export interface MessageAttachment extends BaseModel {
+  filename: string;
+  file_size: number;
+  mime_type: string;
+  width?: number | null;
+  height?: number | null;
+  file_url: string;
+  is_image: boolean;
+}
+
+export interface ChatMessage extends BaseModel {
+  role: MessageRole;
+  content: string;
+  message_type?: MessageType;
+  model_used?: string;
+  tokens_used?: number;
+  telegram_message_id?: string;
+  metadata?: Record<string, any>;
+  attachments?: MessageAttachment[];
+}
+
+export interface ConversationListItem extends BaseModel {
+  id: string;
+  session_id: string;
+  status: ConversationStatus;
+  visitor_ip?: string;
+  telegram_chat_id?: string;
+  telegram_message_id?: string;
+  human_agent_joined_at?: string | null;
+  closed_at?: string | null;
+  last_message?: {
+    role: MessageRole;
+    content: string;
+    message_type?: MessageType;
+    created_at: string;
+  } | null;
+  messages_count: number;
+}
+
+export interface ConversationDetail extends ConversationListItem {
+  visitor_user_agent?: string;
+  visitor_referrer?: string;
+  metadata?: Record<string, any>;
+  messages: ChatMessage[];
+}
+
+export interface ConversationCreateData {
+  session_id: string;
+  visitor_ip?: string;
+  visitor_user_agent?: string;
+  visitor_referrer?: string;
+}
+
+export interface SendMessageData {
+  content: string;
+  role?: MessageRole;
+  attachments?: File[];
+}
+
+export interface SendMessageResponse {
+  user_message: ChatMessage;
+  ai_message: ChatMessage | null;
+  conversation_status: ConversationStatus;
+  quick_replies: string[];
+}
+
+export interface HumanSupportRequestData {
+  reason?: string;
+}
+
+export interface HumanSupportResponse {
+  message: string;
+  conversation_status: ConversationStatus;
+  system_message: ChatMessage;
+}
+
+export interface ChatbotSettings {
+  welcome_message: string;
+  quick_replies: string[];
+}
+
+export interface ChatbotState {
+  isOpen: boolean;
+  isMinimized: boolean;
+  conversation: ConversationDetail | null;
+  sessionId: string;
+  isLoading: boolean;
+  isTyping: boolean;
+  error: string | null;
+  unreadCount: number;
+}
