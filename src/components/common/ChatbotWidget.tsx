@@ -771,7 +771,7 @@ export function ChatbotWidget({ className = '' }: ChatbotWidgetProps) {
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder={isHumanSupportActive ? 'Type your message for the support agent...' : 'Type your message...'}
-                    className="flex-1 h-10 px-4 rounded-card border border-slate-200 focus:border-carkson-orange focus:ring-2 focus:ring-carkson-orange/20 focus:outline-none text-sm"
+                    className="flex-1 h-10 px-4 rounded-card border border-slate-200 focus:border-carkson-orange focus:ring-2 focus:ring-carkson-orange/20 focus:outline-none text-base sm:text-sm"
                     disabled={state.isTyping}
                     aria-label={isHumanSupportActive ? 'Message for support agent' : 'Message for AI assistant'}
                     autoComplete="off"
