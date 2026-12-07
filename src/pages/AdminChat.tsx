@@ -443,6 +443,7 @@ export function AdminChat() {
         ...prev, 
         selectedConversation: response.data,
         error: null,
+        isSidebarCollapsed: true,
       }));
     }).catch(() => {
       setState(prev => ({ ...prev, error: 'Failed to load conversation' }));
@@ -486,7 +487,7 @@ export function AdminChat() {
   return (
     <div className="min-h-screen bg-slate-50 flex">
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-40 w-96 bg-white border-r border-slate-200 transition-all duration-300 flex flex-col ${state.isSidebarCollapsed ? '-translate-x-full lg:translate-x-0' : ''} lg:relative`}>
+      <aside className={`fixed inset-y-0 left-0 z-40 w-96 max-w-full bg-white border-r border-slate-200 transition-all duration-300 flex flex-col ${state.isSidebarCollapsed ? '-translate-x-full lg:translate-x-0' : 'translate-x-0'} lg:relative lg:w-96 lg:max-w-none`}>
         {/* Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -586,32 +587,32 @@ export function AdminChat() {
         )}
       </aside>
 
-      {/* Mobile sidebar overlay */}
-      {state.isSidebarCollapsed && (
+      {/* Mobile sidebar overlay - show when sidebar is open on mobile */}
+      {!state.isSidebarCollapsed && (
         <div 
           className="fixed inset-0 z-30 bg-black/50 lg:hidden"
-          onClick={() => setState(prev => ({ ...prev, isSidebarCollapsed: false }))}
+          onClick={() => setState(prev => ({ ...prev, isSidebarCollapsed: true }))}
           aria-hidden="true"
         />
       )}
 
       {/* Main Chat Area */}
-      <main className={`flex-1 flex flex-col ${state.isSidebarCollapsed ? 'lg:ml-0' : 'lg:ml-96'} min-w-0`}>
+      <main className={`flex-1 flex flex-col ${state.isSidebarCollapsed ? 'lg:ml-0' : 'lg:ml-96'} min-w-0 overflow-x-hidden`}>
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-6 py-4">
-          <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-4">
+        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-3 sm:px-6 py-3 sm:py-4">
+          <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-4 min-w-0">
               <button
                 onClick={() => setState(prev => ({ ...prev, isSidebarCollapsed: !prev.isSidebarCollapsed }))}
-                className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 flex-shrink-0"
                 aria-label="Open sidebar"
               >
                 <MessageSquare className="w-6 h-6" />
               </button>
               {!state.selectedConversation ? (
-                <div>
-                  <h1 className="text-xl font-semibold text-carkson-navy">Support Chat</h1>
-                  <p className="text-sm text-slate-500">Select a conversation to start chatting</p>
+                <div className="min-w-0">
+                  <h1 className="text-lg sm:text-xl font-semibold text-carkson-navy">Support Chat</h1>
+                  <p className="text-xs sm:text-sm text-slate-500">Select a conversation to start chatting</p>
                 </div>
               ) : (
                 <div>
@@ -644,7 +645,7 @@ export function AdminChat() {
         </header>
 
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-6" ref={state.selectedConversation ? undefined : null}>
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6" ref={state.selectedConversation ? undefined : null}>
           {!state.selectedConversation ? (
             <div className="flex flex-col items-center justify-center h-full text-slate-400">
               <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6 opacity-20" style={{ backgroundColor: '#ED9B40' }}>
@@ -676,7 +677,7 @@ export function AdminChat() {
 
         {/* Input Area */}
         {state.selectedConversation && (
-          <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-200 bg-white">
+          <form onSubmit={handleSendMessage} className="p-2 sm:p-4 border-t border-slate-200 bg-white">
             <div className="max-w-3xl mx-auto">
               {/* Selected files preview */}
               {state.selectedFiles.length > 0 && (
@@ -697,7 +698,7 @@ export function AdminChat() {
                   ))}
                 </div>
               )}
-              <div className="flex gap-2 items-end">
+              <div className="flex flex-wrap gap-2 items-end">
                 <div className="flex-1 flex items-center gap-2">
                   <label
                     htmlFor="admin-file-upload"
@@ -724,7 +725,7 @@ export function AdminChat() {
                     value={state.inputValue}
                     onChange={(e) => setState(prev => ({ ...prev, inputValue: e.target.value }))}
                     placeholder="Type your reply..."
-                    className="flex-1 h-10 px-4 rounded-lg border border-slate-200 focus:border-carkson-orange focus:ring-2 focus:ring-carkson-orange/20 focus:outline-none"
+                    className="flex-1 h-10 px-4 rounded-lg border border-slate-200 focus:border-carkson-orange focus:ring-2 focus:ring-carkson-orange/20 focus:outline-none text-base"
                     disabled={state.isSending || state.selectedConversation.status === 'closed' || state.selectedConversation.status === 'archived'}
                     autoComplete="off"
                   />
@@ -756,7 +757,7 @@ export function AdminChat() {
                   <button
                     type="button"
                     onClick={handleCloseConversation}
-                    className="flex-shrink-0 px-4 h-10 rounded-lg font-medium text-sm text-red-500 hover:bg-red-50 border border-red-200 hover:border-red-300 transition-colors flex items-center justify-center gap-2"
+                    className="flex-shrink-0 px-2 sm:px-4 h-10 rounded-lg font-medium text-sm text-red-500 hover:bg-red-50 border border-red-200 hover:border-red-300 transition-colors flex items-center justify-center gap-2"
                     title="Close this conversation (visitor will be notified)"
                   >
                     <X className="w-4 h-4" />

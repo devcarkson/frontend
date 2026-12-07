@@ -1,9 +1,11 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { Navigation } from '@/components/navigation/Navigation'
 import { Footer } from '@/components/layout/Footer'
 import { ChatbotWidget } from '@/components/common/ChatbotWidget'
 
 export function Layout() {
+  const location = useLocation()
+  const isAdminChat = location.pathname === '/admin/chat'
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navigation />
@@ -11,7 +13,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <ChatbotWidget />
+      {!isAdminChat && <ChatbotWidget />}
     </div>
   )
 }
