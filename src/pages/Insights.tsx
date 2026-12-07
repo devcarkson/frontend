@@ -309,7 +309,7 @@ export function Insights() {
                         placeholder="Enter your email"
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
-                        className="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-carkson-orange focus-visible:border-transparent hover-scale tap-scale"
+                        className="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-carkson-orange focus-visible:border-transparent hover-scale tap-scale text-base"
                         required
                         disabled={newsletterStatus === 'loading' || newsletterStatus === 'success'}
                       />

@@ -34,16 +34,9 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Call Us',
-    details: ['+44 20 7946 0123', 'Mon–Fri, 9am–6pm GMT'],
-    action: 'tel:+442079460123',
+    details: ['+234 813 882 4521', 'Mon–Fri, 9am–6pm GMT'],
+    action: 'tel:+2348138824521',
     label: 'Call Now',
-  },
-  {
-    icon: MapPin,
-    title: 'Visit Us',
-    details: ['128 City Road', 'London EC1V 2NX, United Kingdom'],
-    action: 'https://maps.google.com/?q=128+City+Road,+London+EC1V+2NX',
-    label: 'Get Directions',
   },
   {
     icon: MessageSquare,
